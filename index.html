@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>⚡ DANZZOFC WEB - HACKER SIMULATOR</title>
+    <style>
+        /* RESET & DASAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #0f0;
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* WEBSITE CONTAINER */
+        .website-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* CARD UTAMA */
+        .card {
+            background: #111;
+            border: 2px solid #0f0;
+            border-radius: 20px;
+            padding: 20px 15px;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .title {
+            font-size: 2em;
+            font-weight: bold;
+            color: #0f0;
+            text-shadow: 0 0 15px #0f0;
+            letter-spacing: 3px;
+            word-break: break-word;
+        }
+        
+        .subtitle {
+            color: #0f0;
+            font-size: 0.8em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        /* STATUS BAR */
+        .status-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            background: #1a1a1a;
+            border: 1px solid #0f0;
+            border-radius: 30px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            font-size: 0.8em;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #0f0;
+            box-shadow: 0 0 10px #0f0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%,100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* TERMINAL */
+        .terminal {
+            background: #000;
+            border: 2px solid #0f0;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .terminal-bar {
+            background: #1a1a1a;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #0f0;
+        }
+        
+        .terminal-title {
+            color: #0f0;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .terminal-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .term-btn {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+        }
+        
+        .term-red { background: #ff4444; }
+        .term-yellow { background: #ffbb33; }
+        .term-green { background: #00C851; }
+        
+        .terminal-screen {
+            padding: 15px;
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        
+        .line {
+            margin: 8px 0;
+            word-break: break-word;
+        }
+        
+        .prompt {
+            color: #0f0;
+            font-weight: bold;
+        }
+        
+        .command-text {
+            color: #ff0;
+        }
+        
+        .output-text {
+            color: #0f0;
+            margin-left: 20px;
+            opacity: 0.9;
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: #0f0;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        
+        @keyframes blink {
+            0%,100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* GRID TOOLS */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tool-item {
+            background: #1a1a1a;
+            border: 2px solid #0f0;
+            border-radius: 15px;
+            padding: 15px 5px;
+            text-align: center;
+            color: #0f0;
+            font-size: 0.8em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .tool-item:active {
+            background: #0f0;
+            color: #000;
+            transform: scale(0.95);
+        }
+        
+        .tool-icon {
+            font-size: 1.5em;
+        }
+        
+        /* INFO PANEL */
+        .info-panel {
+            background: #1a1a1a;
+            border: 2px solid #0f0;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .info-title {
+            color: #0f0;
+            font-size: 1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .info-box {
+            text-align: center;
+        }
+        
+        .info-label {
+            color: #0f0;
+            font-size: 0.7em;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            color: #ff0;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        /* PROGRESS BAR */
+        .progress-container {
+            margin: 15px 0;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            color: #0f0;
+            font-size: 0.8em;
+            margin-bottom: 5px;
+        }
+        
+        .progress-bg {
+            width: 100%;
+            height: 12px;
+            background: #000;
+            border: 1px solid #0f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #0f0;
+            width: 0%;
+            transition: width 0.3s;
+            box-shadow: 0 0 10px #0f0;
+        }
+        
+        /* LIVE LOG */
+        .log-box {
+            background: #000;
+            border: 1px solid #0f0;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 0.75em;
+            min-height: 60px;
+            max-height: 100px;
+            overflow-y: auto;
+            color: #0f0;
+        }
+        
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.7em;
+            color: #0f0;
+            opacity: 0.6;
+        }
+        
+        /* LOADING SPINNER */
+        .spinner {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #0f0;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* RESPONSIVE UNTUK HP KECIL */
+        @media (max-width: 380px) {
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .title {
+                font-size: 1.5em;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="website-container">
+        <!-- CARD UTAMA -->
+        <div class="card">
+            
+            <!-- HEADER -->
+            <div class="header">
+                <div class="title">⚡ DANZZOFC ⚡</div>
+                <div class="subtitle">HACKER SIMULATOR - AMAN 100%</div>
+            </div>
+            
+            <!-- STATUS BAR -->
+            <div class="status-row">
+                <div class="status-item">
+                    <span class="status-dot"></span>
+                    <span>ONLINE</span>
+                </div>
+                <div class="status-item">
+                    <span>🔒 HTTPS</span>
+                </div>
+                <div class="status-item">
+                    <span>📱 MOBILE</span>
+                </div>
+            </div>
+            
+            <!-- TERMINAL WINDOW -->
+            <div class="terminal">
+                <div class="terminal-bar">
+                    <span class="terminal-title">danzzofc@web:~$</span>
+                    <div class="terminal-buttons">
+                        <div class="term-btn term-red"></div>
+                        <div class="term-btn term-yellow"></div>
+                        <div class="term-btn term-green"></div>
+                    </div>
+                </div>
+                <div class="terminal-screen" id="terminalScreen">
+                    <div class="line">
+                        <span class="prompt">danzzofc@web:~$</span> 
+                        <span class="command-text">whoami</span>
+                    </div>
+                    <div class="line">
+                        <span class="output-text">▶ danzzofc - Anonymous</span>
+                    </div>
+                    <div class="line">
+                        <span class="prompt">danzzofc@web:~$</span> 
+                        <span class="command-text">status</span>
+                    </div>
+                    <div class="line">
+                        <span class="output-text">▶ Sistem aman | HP: terlindungi</span>
+                    </div>
+                    <div class="line">
+                        <span class="prompt">danzzofc@web:~$</span> 
+                        <span class="command-text" id="typingLine"></span>
+                        <span class="cursor"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TOOLS GRID -->
+            <div class="tools-grid">
+                <div class="tool-item" onclick="runCommand('ddos')">
+                    <span class="tool-icon">💀</span>
+                    <span>DDOS</span>
+                </div>
+                <div class="tool-item" onclick="runCommand('sql')">
+                    <span class="tool-icon">💉</span>
+                    <span>SQLI</span>
+                </div>
+                <div class="tool-item" onclick="runCommand('scan')">
+                    <span class="tool-icon">🔍</span>
+                    <span>SCAN</span>
+                </div>
+                <div class="tool-item" onclick="runCommand('crack')">
+                    <span class="tool-icon">🔓</span>
+                    <span>CRACK</span>
+                </div>
+                <div class="tool-item" onclick="runCommand('spoof')">
+                    <span class="tool-icon">🎭</span>
+                    <span>SPOOF</span>
+                </div>
+                <div class="tool-item" onclick="clearScreen()">
+                    <span class="tool-icon">🧹</span>
+                    <span>CLEAR</span>
+                </div>
+            </div>
+            
+            <!-- INFO PANEL -->
+            <div class="info-panel">
+                <div class="info-title">
+                    <span>📊 SYSTEM INFO</span>
+                    <span class="spinner"></span>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-box">
+                        <div class="info-label">ANONYMITY</div>
+                        <div class="info-value" id="anonymityVal">96%</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">IP ADDRESS</div>
+                        <div class="info-value" id="ipVal">HIDDEN</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">ENKRIPSI</div>
+                        <div class="info-value">AES-256</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">BATTERY</div>
+                        <div class="info-value" id="batteryVal">--</div>
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>SECURITY LEVEL</span>
+                        <span id="securityPercent">96%</span>
+                    </div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" id="securityBar" style="width: 96%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- LIVE LOG -->
+            <div class="info-panel">
+                <div class="info-title">
+                    <span>📜 LIVE ACTIVITY</span>
+                </div>
+                <div class="log-box" id="liveLog">
+                    [12:34:56] System ready<br>
+                    [12:35:01] No threats detected<br>
+                </div>
+            </div>
+            
+            <!-- FOOTER -->
+            <div class="footer">
+                🔒 100% AMAN - HANYA SIMULASI<br>
+                DANZZOFC © 2024 - GAYA-GAYAAN DOANG
+            </div>
+            
+        </div>
+    </div>
+    
+    <script>
+        // ==================== KONFIGURASI ====================
+        const terminalScreen = document.getElementById('terminalScreen');
+        const anonymityVal = document.getElementById('anonymityVal');
+        const securityPercent = document.getElementById('securityPercent');
+        const securityBar = document.getElementById('securityBar');
+        const ipVal = document.getElementById('ipVal');
+        const batteryVal = document.getElementById('batteryVal');
+        const liveLog = document.getElementById('liveLog');
+        
+        let anonymity = 96;
+        let logInterval;
+        let batteryInterval;
+        
+        // ==================== INISIALISASI ====================
+        window.onload = function() {
+            // Cek battery
+            if ('getBattery' in navigator) {
+                navigator.getBattery().then(function(battery) {
+                    updateBattery(battery.level * 100);
+                    battery.addEventListener('levelchange', function() {
+                        updateBattery(battery.level * 100);
+                    });
+                });
+            } else {
+                batteryVal.textContent = '98%';
+            }
+            
+            // Random IP
+            updateIP();
+            setInterval(updateIP, 45000);
+            
+            // Mulai live log
+            startLiveLog();
+            
+            // Update anonymity random
+            setInterval(updateAnonymity, 8000);
+        };
+        
+        // Cleanup
+        window.addEventListener('beforeunload', function() {
+            if(logInterval) clearInterval(logInterval);
+            if(batteryInterval) clearInterval(batteryInterval);
+        });
+        
+        // ==================== FUNGSI UTILITY ====================
+        function updateBattery(level) {
+            batteryVal.textContent = Math.floor(level) + '%';
+        }
+        
+        function updateIP() {
+            const ips = ['HIDDEN', '10.0.0.1', '192.168.1.1', 'TOR NODE', 'VPN', 'ANONYMOUS'];
+            ipVal.textContent = ips[Math.floor(Math.random() * ips.length)];
+        }
+        
+        function updateAnonymity() {
+            // Naik turun random
+            let change = Math.floor(Math.random() * 5) - 2; // -2 sampai +2
+            anonymity = Math.min(99, Math.max(85, anonymity + change));
+            
+            anonymityVal.textContent = anonymity + '%';
+            securityPercent.textContent = anonymity + '%';
+            securityBar.style.width = anonymity + '%';
+        }
+        
+        function startLiveLog() {
+            const messages = [
+                'Memeriksa keamanan...',
+                'Tidak ada ancaman',
+                'Firewall aktif',
+                'Enkripsi berjalan',
+                'HP aman terkendali',
+                'Scan malware: 0',
+                'Koneksi terproteksi',
+                'Data aman'
+            ];
+            
+            logInterval = setInterval(() => {
+                const now = new Date();
+                const time = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
+                const msg = messages[Math.floor(Math.random() * messages.length)];
+                
+                // Ambil log yang ada
+                let logs = liveLog.innerHTML.split('<br>');
+                if(logs.length > 5) logs.shift();
+                logs.push(`[${time}] ${msg}`);
+                liveLog.innerHTML = logs.join('<br>') + '<br>';
+                
+                // Scroll ke bawah
+                liveLog.scrollTop = liveLog.scrollHeight;
+            }, 5000);
+        }
+        
+        // ==================== FUNGSI TERMINAL ====================
+        function addLine(command, output = null) {
+            // Command line
+            const cmdLine = document.createElement('div');
+            cmdLine.className = 'line';
+            cmdLine.innerHTML = `<span class="prompt">danzzofc@web:~$</span> <span class="command-text">${command}</span>`;
+            terminalScreen.appendChild(cmdLine);
+            
+            // Output line (kalo ada)
+            if(output) {
+                const outLine = document.createElement('div');
+                outLine.className = 'line';
+                outLine.innerHTML = `<span class="output-text">▶ ${output}</span>`;
+                terminalScreen.appendChild(outLine);
+            }
+            
+            // Scroll ke bawah
+            terminalScreen.scrollTop = terminalScreen.scrollHeight;
+            
+            // Batasi jumlah baris (biar ngga kepanjangan)
+            while(terminalScreen.children.length > 12) {
+                terminalScreen.removeChild(terminalScreen.children[0]);
+            }
+        }
+        
+        function runCommand(type) {
+            switch(type) {
+                case 'ddos':
+                    addLine('./ddos --target 192.168.1.1');
+                    setTimeout(() => {
+                        addLine('', '💀 Serangan DDOS dimulai... (SIMULASI)');
+                    }, 300);
+                    setTimeout(() => {
+                        addLine('', '✅ Selesai! Target: 192.168.1.1');
+                        updateAnonymity(); // Turun dikit
+                    }, 1200);
+                    break;
+                    
+                case 'sql':
+                    addLine('sqlmap -u "http://test.com/page.php?id=1"');
+                    setTimeout(() => {
+                        addLine('', '💉 Injecting SQL payload...');
+                    }, 300);
+                    setTimeout(() => {
+                        addLine('', '✅ Database: users, admin, products');
+                    }, 1300);
+                    break;
+                    
+                case 'scan':
+                    addLine('nm
